@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Range / slider styling ─────────────────────────────────────────────────
+   Amber thumb + filled track across Chrome/Safari (gradient background)
+   and Firefox (moz-range-progress + moz-range-thumb).
+   ───────────────────────────────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Chrome / Safari — track (background set via inline JS gradient) */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent; /* let the element's own background gradient show */
+}
+
+/* Chrome / Safari — thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px; /* center on 6px track: -(20-6)/2 */
+  border-radius: 50%;
+  background: #d97706;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.2);
+}
+
+/* Firefox — unfilled track */
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+}
+
+/* Firefox — filled (left of thumb) portion */
+input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background: #d97706;
+}
+
+/* Firefox — thumb */
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #d97706;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.2);
+}
